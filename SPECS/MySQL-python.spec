@@ -1,12 +1,12 @@
 Summary: An interface to MySQL
 Name: MySQL-python
-Version: 1.2.3
-Release: 11%{?dist}
+Version: 1.2.5
+Release: 1%{?dist}
 License: GPLv2+
 Group: Development/Libraries
-URL: http://sourceforge.net/projects/mysql-python/
+URL: https://github.com/farcepest/MySQLdb1
 
-Source0: http://prdownloads.sourceforge.net/mysql-python/MySQL-python-%{version}.tar.gz
+Source0: http://pypi.python.org/packages/source/M/%{name}/%{name}-%{version}.zip
 
 Patch1: MySQL-python-no-openssl.patch
 
@@ -46,7 +46,7 @@ export libdirname=%{_lib}
 python setup.py install --root=$RPM_BUILD_ROOT --record=INSTALLED_FILES
 
 %files -f INSTALLED_FILES
-%doc README doc/*
+%doc README.md doc/*
 %dir %{python_sitearch}/MySQLdb
 %{python_sitearch}/MySQLdb/*.pyo
 %{python_sitearch}/MySQLdb/constants/*.pyo
@@ -54,6 +54,10 @@ python setup.py install --root=$RPM_BUILD_ROOT --record=INSTALLED_FILES
 %dir %{python_sitearch}/MySQLdb/constants
 
 %changelog
+* Thu Oct 15 2015 Jakub Dorňák <jdornak@redhat.com> - 1.2.5-1
+- Update to 1.2.5
+  Resolves: #1266849
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.2.3-11
 - Mass rebuild 2014-01-24
 
